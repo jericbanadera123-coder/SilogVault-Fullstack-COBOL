@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SilogVault — Pinoy Silog Store</title>
+  <style>
+    :root {
+      --bg-vault: #f4f1ea;
+      --bg-card: #fffdf9;
+      --bg-stage: linear-gradient(145deg, #fde8d7 0%, #f3d5be 52%, #e5be9f 100%);
+      --ink-main: #1d222b;
+      --ink-muted: #5c6472;
+      --accent: #d95d39;
+      --accent-dark: #b44525;
+      --accent-soft: #fff0ea;
+      --border-soft: #e6d7c6;
+      --price-ink: #1f4e78;
+      --success-bg: #edf9f2;
+      --success-border: #8fd1ab;
+      --error-bg: #fff0f0;
+      --error-border: #f09b9b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink-main);
+      background:
+        radial-gradient(circle at top right, rgba(217, 93, 57, 0.14), transparent 36%),
+        radial-gradient(circle at bottom left, rgba(31, 78, 120, 0.10), transparent 40%),
+        var(--bg-vault);
+      min-height: 100vh;
+      padding: 28px 18px 120px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .vault-header {
+      background: linear-gradient(120deg, #232936 0%, #343d52 62%, #923d25 100%);
+      color: #fffaf4;
+      border-radius: 18px;
+      padding: 24px 26px;
+      box-shadow: 0 12px 28px rgba(29, 34, 43, 0.14);
+      border: 2px solid rgba(255, 224, 196, 0.28);
+      margin-bottom: 24px;
+    }
+
+    .vault-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffd8bd;
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .vault-header h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+    }
+
+    .vault-header p {
+      margin: 0;
+      color: #e6dccf;
+      font-size: 14px;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    .shoe-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 8px 20px rgba(84, 58, 36, 0.07);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+
+    .shoe-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 24px rgba(217, 93, 57, 0.14);
+    }
+
+    .shoe-card.active {
+      border-color: var(--accent);
+      background: #fffaf6;
+    }
+
+    .showcase-stage {
+      position: relative;
+      height: 170px;
+      border-radius: 12px;
+      background: var(--bg-stage);
+      border: 1px solid #e6bea0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .showcase-stage::before {
+      content: "360° SILOG SHOWCASE";
+      position: absolute;
+      top: 9px;
+      left: 10px;
+      z-index: 2;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #7c3f24;
+      background: rgba(255, 255, 255, 0.82);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .shoe-spinner {
+      position: relative;
+      z-index: 1;
+      width: 175px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+      animation: vaultFloatRotate 6s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .shoe-card:hover .shoe-spinner {
+      animation-duration: 3.5s;
+    }
+
+    .shoe-spinner img,
+    .shoe-spinner svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      filter: drop-shadow(0 12px 12px rgba(58, 30, 14, 0.25));
+    }
+
+    .turntable-shadow {
+      position: absolute;
+      bottom: 12px;
+      width: 126px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(66, 36, 18, 0.24);
+      animation: shadowScale 6s ease-in-out infinite;
+    }
+
+    @keyframes vaultFloatRotate {
+      0% { transform: translateY(2px) rotate(-8deg) scaleX(0.95); }
+      25% { transform: translateY(-5px) rotate(0deg) scaleX(1.03); }
+      50% { transform: translateY(2px) rotate(8deg) scaleX(0.95); }
+      75% { transform: translateY(-5px) rotate(0deg) scaleX(1.03); }
+      100% { transform: translateY(2px) rotate(-8deg) scaleX(0.95); }
+    }
+
+    @keyframes shadowScale {
+      0%, 50%, 100% { transform: scaleX(0.88); opacity: 0.2; }
+      25%, 75% { transform: scaleX(1.08); opacity: 0.34; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .shoe-spinner,
+      .turntable-shadow {
+        animation: none;
+      }
+    }
+
+    .brand-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .shoe-title {
+      margin: 0 0 4px;
+      font-size: 18px;
+    }
+
+    .shoe-type {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .shoe-price {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--price-ink);
+      margin-bottom: 8px;
+    }
+
+    .shoe-meta {
+      font-size: 13px;
+      color: var(--ink-main);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px dashed var(--border-soft);
+      padding-top: 8px;
+    }
+
+    .order-panel,
+    .architecture-panel {
+      background: var(--bg-card);
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 8px 20px rgba(84, 58, 36, 0.07);
+      margin-bottom: 24px;
+    }
+
+    .order-panel h2,
+    .architecture-panel h2 {
+      margin: 0 0 12px;
+      font-size: 22px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    select,
+    input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #d5c3ae;
+      background: #fff;
+      font-size: 15px;
+      color: var(--ink-main);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fdf6ee;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #ead8c3;
+      margin-bottom: 16px;
+    }
+
+    .checkbox-row label {
+      margin: 0;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    button[type="submit"] {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button[type="submit"]:hover {
+      background: var(--accent-dark);
+    }
+
+    #orderResult {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      display: none;
+    }
+
+    #orderResult.ok {
+      display: block;
+      background: var(--success-bg);
+      border: 1.5px solid var(--success-border);
+    }
+
+    #orderResult.err {
+      display: block;
+      background: var(--error-bg);
+      border: 1.5px solid var(--error-border);
+    }
+
+    .layer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 14px 0 20px;
+    }
+
+    .layer-card {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 14px;
+      border-top: 4px solid #c64938;
+    }
+
+    .layer-card.api-card {
+      border-top-color: #c98a1e;
+    }
+
+    .layer-card.cobol-card {
+      border-top-color: #2b547e;
+    }
+
+    .layer-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .layer-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+
+    .layer-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .cobol-walkthrough {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      align-items: start;
+      border-top: 1px dashed var(--border-soft);
+      padding-top: 16px;
+    }
+
+    .jobs-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .jobs-list li {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 10px;
+      padding: 6px 0;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(230, 215, 198, 0.5);
+    }
+
+    .job-verb {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #232936;
+    }
+
+    .example-box {
+      background: #fff;
+      border: 1px solid #dfd2c3;
+      box-shadow: 6px 6px 0 #e9f2c8;
+      border-radius: 8px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .example-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .ex-prompt { color: #b44525; }
+    .ex-out { color: #1d222b; font-weight: 600; }
+
+    code {
+      background: rgba(0, 0, 0, 0.06);
+      padding: 2px 6px;
+      border-radius: 6px;
+      word-break: break-all;
+    }
+
+    .cook-mascot {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      max-width: 245px;
+    }
+
+    .cook-bubble {
+      background: #fffdf9;
+      color: #1d222b;
+      border: 2px solid #d95d39;
+      border-radius: 14px 14px 4px 14px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+      box-shadow: 0 8px 20px rgba(29, 34, 43, 0.14);
+    }
+
+    .cook-avatar-btn {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      border: 2px solid #e6d7c6;
+      background: linear-gradient(145deg, #fde8d7 0%, #f3d5be 100%);
+      box-shadow: 0 10px 24px rgba(58, 30, 14, 0.2);
+      cursor: pointer;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .cook-avatar-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding-bottom: 145px;
+      }
+
+      .cook-mascot {
+        right: 12px;
+        bottom: 12px;
+        max-width: 195px;
+      }
+
+      .cook-avatar-btn {
+        width: 70px;
+        height: 70px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="vault-header">
+      <div class="vault-badge">Pinoy Silog Classics</div>
+      <h1>SilogVault Breakfast Store</h1>
+      <p>UI + REST API + Compiled GnuCOBOL Business Logic</p>
+    </header>
+
+    <section id="catalogGrid" class="catalog-grid"></section>
+
+    <section class="order-panel">
+      <h2>Place Silog Order</h2>
+      <form id="orderForm">
+        <div class="field">
+          <label for="productSelect">Select Silog</label>
+          <select id="productSelect" name="productId"></select>
+        </div>
+
+        <div class="field">
+          <label for="quantityInput">Quantity (Orders)</label>
+          <input id="quantityInput" name="quantity" type="number" min="1" value="1" required />
+        </div>
+
+        <div class="checkbox-row">
+          <input id="bundlePromo" name="bundlePromo" type="checkbox" />
+          <label for="bundlePromo">Apply Barkada Bundle Promo (10% off when ordering 2 or more)</label>
+        </div>
+
+        <button type="submit">Submit Order to COBOL</button>
+      </form>
+
+      <div id="orderResult"></div>
+    </section>
+
+    <section id="cobol" class="architecture-panel">
+      <h2>Same Shop, Three Layers</h2>
+      <p class="shoe-type">
+        Pinipili ng customer ang silog sa UI, ipinapasa ng Node.js API ang order sa compiled GnuCOBOL binary, at kinakalkula ng COBOL ang subtotal, promo discount, total, at remaining stock.
+      </p>
+
+      <div class="layer-grid">
+        <div class="layer-card">
+          <div class="layer-kicker">You Click</div>
+          <div class="layer-title">UI</div>
+          <p class="layer-desc">Nagpapakita ng silog menu, quantity, at promo option, tapos nagpapadala ng order sa API.</p>
+        </div>
+        <div class="layer-card api-card">
+          <div class="layer-kicker">The Messenger</div>
+          <div class="layer-title">API</div>
+          <p class="layer-desc">Sinasalo ng Express server ang order, tinatawag ang GnuCOBOL binary, at binabasa ang pipe-delimited output.</p>
+        </div>
+        <div class="layer-card cobol-card">
+          <div class="layer-kicker">The Rule Keeper</div>
+          <div class="layer-title">COBOL</div>
+          <p class="layer-desc">Nagche-check ng stock at nagko-compute ng integer cents para sa subtotal, 10% promo, at stock left.</p>
+        </div>
+      </div>
+
+      <div class="cobol-walkthrough">
+        <ul class="jobs-list">
+          <li><span class="job-verb">ACCEPT / ARGS</span><span>Tinatanggap ang silog item, quantity, stock, at promo flag mula sa API.</span></li>
+          <li><span class="job-verb">EVALUATE / IF</span><span>Sinusuri ang stock availability at 2+ orders bundle promo condition.</span></li>
+          <li><span class="job-verb">COMPUTE</span><span>Kinakalkula ang subtotal, discount, total, at remaining stock sa cents.</span></li>
+          <li><span class="job-verb">DISPLAY</span><span>Nagbabalik ng structured status at computed values para sa UI summary.</span></li>
+        </ul>
+
+        <div class="example-box">
+          <div class="example-head">
+            <span>Example Run</span>
+            <span>Input + Result</span>
+          </div>
+          <div class="ex-prompt">Selected Silog: Tapsilog</div>
+          <div class="ex-prompt">Quantity: 2 orders · Promo: ON (10% off)</div>
+          <div class="ex-out">STATUS=OK | QTY=02 | DISCOUNT_CENTS=...</div>
+          <div class="ex-out">TOTAL_CENTS=... | STOCK_LEFT=...</div>
+          <div class="ex-prompt">...menu updates remaining stock automatically.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="cook-mascot" aria-label="SilogVault Cook">
+    <div id="cookSpeech" class="cook-bubble">Thank you, balik kayo ulit!</div>
+    <button id="cookBtn" type="button" class="cook-avatar-btn" title="Kausapin si Kuya Cook">
+      <svg viewBox="0 0 100 100" width="74" height="74" role="img" aria-label="Silog cook character">
+        <path d="M28 42 C22 24, 42 14, 50 22 C58 14, 78 24, 72 42 Z" fill="#ffffff" stroke="#232936" stroke-width="2.5"/>
+        <rect x="31" y="38" width="38" height="8" rx="3" fill="#fff0ea" stroke="#232936" stroke-width="2"/>
+        <circle cx="50" cy="56" r="16" fill="#f6c7a6" stroke="#232936" stroke-width="2.5"/>
+        <circle cx="44" cy="55" r="2.2" fill="#232936"/>
+        <circle cx="56" cy="55" r="2.2" fill="#232936"/>
+        <path d="M44 62 Q50 67 56 62" fill="none" stroke="#b44525" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M26 88 C28 74, 38 70, 50 70 C62 70, 72 74, 74 88 Z" fill="#ffffff" stroke="#232936" stroke-width="2.5"/>
+        <path d="M36 72 L36 88 L64 88 L64 72" fill="#d95d39" opacity="0.18"/>
+      </svg>
+    </button>
+  </aside>
+
+  <script>
+    const defaultSilogMenu = [
+      { id: "TAPSILOG", brand: "Classic Beef", name: "Tapsilog", priceCents: 13500, stock: 15 },
+      { id: "TOCILOG", brand: "Sweet Pork", name: "Tocilog", priceCents: 12500, stock: 18 },
+      { id: "LONGSILOG", brand: "Garlic Sausage", name: "Longsilog", priceCents: 12000, stock: 20 },
+      { id: "BANGSILOG", brand: "Crispy Fish", name: "Bangsilog", priceCents: 13000, stock: 12 },
+      { id: "HOTSILOG", brand: "Classic Frank", name: "Hotsilog", priceCents: 10500, stock: 25 },
+      { id: "SPAMSILOG", brand: "Savory Ham", name: "Spamsilog", priceCents: 14500, stock: 14 }
+    ];
+
+    const silogVisualMeta = {
+      TAPSILOG: {
+        type: "Beef Tapa + Sinangag + Sunny-Side Up Egg",
+        serving: "With Atsara & Sukang Paombong",
+        imageUrl: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80",
+        plateColor: "#fff8ed",
+        accentColor: "#b44525",
+        eggColor: "#f7b500"
+      },
+      TOCILOG: {
+        type: "Sweet Pork Tocino + Sinangag + Fried Egg",
+        serving: "With Garlic Chili Dip",
+        imageUrl: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80",
+        plateColor: "#fff3e6",
+        accentColor: "#d95d39",
+        eggColor: "#f9c74f"
+      },
+      LONGSILOG: {
+        type: "Pinoy Longganisa + Sinangag + Fried Egg",
+        serving: "With Vinegar & Tomato Salsa",
+        imageUrl: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80",
+        plateColor: "#fdf7ee",
+        accentColor: "#8c3b2b",
+        eggColor: "#ffb703"
+      },
+      BANGSILOG: {
+        type: "Fried Bangus Belly + Sinangag + Fried Egg",
+        serving: "With Calamansi & Spiced Vinegar",
+        imageUrl: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80",
+        plateColor: "#f4f8fb",
+        accentColor: "#1f4e78",
+        eggColor: "#f7b500"
+      },
+      HOTSILOG: {
+        type: "Juicy Hotdog + Sinangag + Fried Egg",
+        serving: "With Ketchup & Mayo Drizzle",
+        imageUrl: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
+        plateColor: "#fff6eb",
+        accentColor: "#c64938",
+        eggColor: "#f9c74f"
+      },
+      SPAMSILOG: {
+        type: "Pan-Seared Spam + Sinangag + Fried Egg",
+        serving: "With Crispy Garlic Bits",
+        imageUrl: "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=600&q=80",
+        plateColor: "#fffaf0",
+        accentColor: "#2b547e",
+        eggColor: "#ffb703"
+      }
+    };
+
+    function resolveSilogMeta(keyOrName, fallbackIndex = 0) {
+      const text = String(keyOrName || "").toUpperCase();
+      if (text.includes("TAPA") || text.includes("TAP")) return silogVisualMeta.TAPSILOG;
+      if (text.includes("TOCI") || text.includes("TOC")) return silogVisualMeta.TOCILOG;
+      if (text.includes("LONG")) return silogVisualMeta.LONGSILOG;
+      if (text.includes("BANG")) return silogVisualMeta.BANGSILOG;
+      if (text.includes("HOT")) return silogVisualMeta.HOTSILOG;
+      if (text.includes("SPAM")) return silogVisualMeta.SPAMSILOG;
+      const keys = Object.keys(silogVisualMeta);
+      return silogVisualMeta[keys[fallbackIndex % keys.length]];
+    }
+
+    function getFallbackSilogSvg(meta, label) {
+      const safeLabel = String(label || "SILOG").replace(/[<>&"]/g, "");
+      return `
+        <svg viewBox="0 0 180 100" role="img" aria-label="${safeLabel}">
+          <ellipse cx="90" cy="56" rx="72" ry="34" fill="${meta.plateColor}" stroke="#8c6d53" stroke-width="2.5"/>
+          <ellipse cx="66" cy="58" rx="30" ry="16" fill="#f5efe2" stroke="#d8cbb8" stroke-width="1.5"/>
+          <ellipse cx="116" cy="52" rx="28" ry="15" fill="${meta.accentColor}" opacity="0.85"/>
+          <circle cx="104" cy="64" r="10" fill="#ffffff" stroke="#e2d8c8" stroke-width="1.5"/>
+          <circle cx="104" cy="64" r="4.5" fill="${meta.eggColor}"/>
+          <text x="90" y="94" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#3d2b1f">${safeLabel}</text>
+        </svg>
+      `;
+    }
+
+    function getSilogMediaHtml(meta, altText) {
+      const safeAlt = String(altText || meta.type).replace(/"/g, "&quot;");
+      const fallbackEncoded = encodeURIComponent(getFallbackSilogSvg(meta, altText));
+      return `
+        <img
+          src="${meta.imageUrl}"
+          alt="${safeAlt}"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackEncoded}';"
+        />
+      `;
+    }
+
+    function formatPeso(cents) {
+      return "₱" + (Number(cents || 0) / 100).toLocaleString("en-PH", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function parseCobolPipeString(rawStr) {
+      const parsed = {};
+      if (!rawStr || typeof rawStr !== "string") return parsed;
+      rawStr.split("|").forEach((part) => {
+        const idx = part.indexOf("=");
+        if (idx > -1) {
+          const k = part.slice(0, idx).trim().toUpperCase();
+          const v = part.slice(idx + 1).trim();
+          parsed[k] = v;
+        }
+      });
+      return parsed;
+    }
+
+    function setCookMessage(msg) {
+      const el = document.getElementById("cookSpeech");
+      if (el) el.textContent = msg;
+    }
+
+    document.getElementById("cookBtn")?.addEventListener("click", () => {
+      setCookMessage("Thank you, balik kayo ulit! Mainit pa ang sinangag!");
+    });
+
+    function renderStore(products) {
+      const list = Array.isArray(products) && products.length > 0 ? products : defaultSilogMenu;
+      const grid = document.getElementById("catalogGrid");
+      const select = document.getElementById("productSelect");
+      const previousSelection = select.value;
+
+      grid.innerHTML = "";
+      select.innerHTML = "";
+
+      list.forEach((p, idx) => {
+        const id = p.id ?? p.code ?? p.name ?? String(idx);
+        const name = p.name ?? id;
+        const brand = p.brand ?? "Silog Classic";
+        const stock = p.stock ?? p.stockLeft ?? p.stock_left ?? 0;
+        const priceCents =
+          p.priceCents ??
+          p.price_cents ??
+          Math.round((p.price ?? 0) * 100);
+        const info = resolveSilogMeta(`${id} ${name}`, idx);
+
+        const card = document.createElement("article");
+        card.className = "shoe-card";
+        card.dataset.id = id;
+        card.innerHTML = `
+          <div class="showcase-stage">
+            <div class="shoe-spinner">${getSilogMediaHtml(info, name)}</div>
+            <div class="turntable-shadow"></div>
+          </div>
+          <span class="brand-pill">${brand}</span>
+          <h3 class="shoe-title">${name}</h3>
+          <p class="shoe-type">${info.type}</p>
+          <div class="shoe-price">${formatPeso(priceCents)}</div>
+          <div class="shoe-meta">
+            <span>${info.serving}</span>
+            <strong>Stock Left: ${stock}</strong>
+          </div>
+        `;
+
+        card.addEventListener("click", () => {
+          select.value = id;
+          highlightSelectedCard(id);
+        });
+
+        grid.appendChild(card);
+
+        const option = document.createElement("option");
+        option.value = id;
+        option.textContent = `${name} — ${formatPeso(priceCents)} (${stock} left)`;
+        select.appendChild(option);
+      });
+
+      if (previousSelection && [...select.options].some((o) => o.value === previousSelection)) {
+        select.value = previousSelection;
+      }
+      highlightSelectedCard(select.value);
+    }
+
+    function highlightSelectedCard(selectedId) {
+      document.querySelectorAll(".shoe-card").forEach((card) => {
+        card.classList.toggle("active", card.dataset.id === String(selectedId));
+      });
+    }
+
+    async function loadProducts() {
+      try {
+        const res = await fetch("/api/products");
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : (data.products || []);
+        renderStore(list);
+      } catch (err) {
+        renderStore(defaultSilogMenu);
+      }
+    }
+
+    document.getElementById("productSelect").addEventListener("change", (e) => {
+      highlightSelectedCard(e.target.value);
+    });
+
+    document.getElementById("orderForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const resultBox = document.getElementById("orderResult");
+      const promoChecked = document.getElementById("bundlePromo").checked;
+      const payload = {
+        productId: document.getElementById("productSelect").value,
+        quantity: Number(document.getElementById("quantityInput").value),
+        applyPromo: promoChecked,
+        bundlePromo: promoChecked
+      };
+
+      const res = await fetch("/api/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+
+      const cobolRaw = data.cobolRaw ?? data.cobol_raw ?? "";
+      const kv = parseCobolPipeString(cobolRaw);
+      const orderObj = data.order || {};
+
+      if (res.ok && !data.error && kv.STATUS !== "ERR" && kv.STATUS !== "ERROR") {
+        const subtotalCents = Number(
+          orderObj.subtotalCents ?? data.subtotalCents ?? data.subtotal_cents ?? kv.SUBTOTAL_CENTS ?? 0
+        );
+        const discountCents = Number(
+          orderObj.discountCents ?? data.discountCents ?? data.discount_cents ?? kv.DISCOUNT_CENTS ?? 0
+        );
+        const totalCents = Number(
+          orderObj.totalCents ?? data.totalCents ?? data.total_cents ?? kv.TOTAL_CENTS ?? 0
+        );
+        const stockLeft =
+          orderObj.stockLeft ?? data.stockLeft ?? data.stock_left ?? kv.STOCK_LEFT ?? "";
+        const itemName =
+          orderObj.item ?? data.item ?? kv.ITEM ?? payload.productId;
+        const qty =
+          orderObj.quantity ?? data.quantity ?? Number(kv.QTY || payload.quantity);
+
+        resultBox.className = "ok";
+        resultBox.innerHTML = `
+          <strong>Order Summary (Calculated by COBOL)</strong><br />
+          Silog: <strong>${itemName}</strong><br />
+          Quantity: ${qty} order(s)<br />
+          Subtotal: ${formatPeso(subtotalCents)}<br />
+          Discount: -${formatPeso(discountCents)}<br />
+          <strong>Total Amount: ${formatPeso(totalCents)}</strong><br />
+          Remaining Stock: ${stockLeft}<br />
+          ${cobolRaw ? `COBOL Output: <code>${cobolRaw}</code>` : ""}
+        `;
+
+        setCookMessage(`Thank you, balik kayo ulit! Luto na ang ${itemName}.`);
+
+        if (Array.isArray(data.products)) {
+          renderStore(data.products);
+        } else {
+          await loadProducts();
+        }
+      } else {
+        resultBox.className = "err";
+        resultBox.innerHTML = `
+          <strong>Order Rejected</strong><br />
+          ${data.error || data.message || kv.MESSAGE || "Unable to process order."}
+        `;
+      }
+    });
+
+    loadProducts();
+  </script>
+</body>
+</html>
