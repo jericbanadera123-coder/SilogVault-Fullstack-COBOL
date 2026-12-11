@@ -8,7 +8,7 @@
     :root {
       --bg-vault: #f4f1ea;
       --bg-card: #fffdf9;
-      --bg-stage: linear-gradient(145deg, #fde8d7 0%, #f3d5be 52%, #e5be9f 100%);
+      --bg-stage: radial-gradient(circle at 30% 22%, #fff6eb 0%, #f5d6b8 55%, #dca97e 100%);
       --ink-main: #1d222b;
       --ink-muted: #5c6472;
       --accent: #d95d39;
@@ -16,6 +16,9 @@
       --accent-soft: #fff0ea;
       --border-soft: #e6d7c6;
       --price-ink: #1f4e78;
+      --perk-bg: #eef8f1;
+      --perk-ink: #1b6b3a;
+      --perk-border: #9bd6b2;
       --success-bg: #edf9f2;
       --success-border: #8fd1ab;
       --error-bg: #fff0f0;
@@ -35,7 +38,7 @@
         radial-gradient(circle at bottom left, rgba(31, 78, 120, 0.10), transparent 40%),
         var(--bg-vault);
       min-height: 100vh;
-      padding: 28px 18px 120px;
+      padding: 28px 18px 125px;
     }
 
     .container {
@@ -107,10 +110,11 @@
 
     .showcase-stage {
       position: relative;
-      height: 170px;
+      height: 176px;
       border-radius: 12px;
       background: var(--bg-stage);
-      border: 1px solid #e6bea0;
+      border: 1px solid #e3b893;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -10px 18px rgba(120, 72, 36, 0.14);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -119,7 +123,7 @@
     }
 
     .showcase-stage::before {
-      content: "360° SILOG SHOWCASE";
+      content: "3D AI SILOG RENDER";
       position: absolute;
       top: 9px;
       left: 10px;
@@ -128,7 +132,7 @@
       font-weight: 700;
       letter-spacing: 0.08em;
       color: #7c3f24;
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.86);
       padding: 3px 8px;
       border-radius: 999px;
     }
@@ -136,8 +140,8 @@
     .shoe-spinner {
       position: relative;
       z-index: 1;
-      width: 175px;
-      height: 112px;
+      width: 205px;
+      height: 124px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -147,39 +151,37 @@
     }
 
     .shoe-card:hover .shoe-spinner {
-      animation-duration: 3.5s;
+      animation-duration: 3.4s;
     }
 
-    .shoe-spinner img,
     .shoe-spinner svg {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      border-radius: 10px;
-      filter: drop-shadow(0 12px 12px rgba(58, 30, 14, 0.25));
+      overflow: visible;
+      filter: drop-shadow(0 14px 12px rgba(46, 22, 8, 0.28));
     }
 
     .turntable-shadow {
       position: absolute;
-      bottom: 12px;
-      width: 126px;
-      height: 14px;
+      bottom: 11px;
+      width: 142px;
+      height: 15px;
       border-radius: 50%;
-      background: rgba(66, 36, 18, 0.24);
+      background: radial-gradient(ellipse at center, rgba(45, 22, 8, 0.34) 0%, rgba(45, 22, 8, 0) 72%);
       animation: shadowScale 6s ease-in-out infinite;
     }
 
     @keyframes vaultFloatRotate {
-      0% { transform: translateY(2px) rotate(-8deg) scaleX(0.95); }
+      0% { transform: translateY(2px) rotate(-7deg) scaleX(0.96); }
       25% { transform: translateY(-5px) rotate(0deg) scaleX(1.03); }
-      50% { transform: translateY(2px) rotate(8deg) scaleX(0.95); }
+      50% { transform: translateY(2px) rotate(7deg) scaleX(0.96); }
       75% { transform: translateY(-5px) rotate(0deg) scaleX(1.03); }
-      100% { transform: translateY(2px) rotate(-8deg) scaleX(0.95); }
+      100% { transform: translateY(2px) rotate(-7deg) scaleX(0.96); }
     }
 
     @keyframes shadowScale {
-      0%, 50%, 100% { transform: scaleX(0.88); opacity: 0.2; }
-      25%, 75% { transform: scaleX(1.08); opacity: 0.34; }
+      0%, 50%, 100% { transform: scaleX(0.88); opacity: 0.22; }
+      25%, 75% { transform: scaleX(1.08); opacity: 0.36; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -187,6 +189,14 @@
       .turntable-shadow {
         animation: none;
       }
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+      min-height: 24px;
     }
 
     .brand-pill {
@@ -197,7 +207,17 @@
       background: var(--accent-soft);
       padding: 3px 9px;
       border-radius: 999px;
-      margin-bottom: 6px;
+    }
+
+    .perk-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--perk-ink);
+      background: var(--perk-bg);
+      border: 1px solid var(--perk-border);
+      padding: 2px 8px;
+      border-radius: 999px;
     }
 
     .shoe-title {
@@ -487,7 +507,7 @@
     <header class="vault-header">
       <div class="vault-badge">Pinoy Silog Classics</div>
       <h1>SilogVault Breakfast Store</h1>
-      <p>UI + REST API + Compiled GnuCOBOL Business Logic</p>
+      <p>UI + REST API + Compiled GnuCOBOL Business Logic · Free Softdrinks &amp; Unli Rice on Signature Picks</p>
     </header>
 
     <section id="catalogGrid" class="catalog-grid"></section>
@@ -567,14 +587,20 @@
     <div id="cookSpeech" class="cook-bubble">Thank you, balik kayo ulit!</div>
     <button id="cookBtn" type="button" class="cook-avatar-btn" title="Kausapin si Kuya Cook">
       <svg viewBox="0 0 100 100" width="74" height="74" role="img" aria-label="Silog cook character">
+        <defs>
+          <radialGradient id="cookSkin" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#ffd9bc" />
+            <stop offset="100%" stop-color="#e3a87e" />
+          </radialGradient>
+        </defs>
         <path d="M28 42 C22 24, 42 14, 50 22 C58 14, 78 24, 72 42 Z" fill="#ffffff" stroke="#232936" stroke-width="2.5"/>
         <rect x="31" y="38" width="38" height="8" rx="3" fill="#fff0ea" stroke="#232936" stroke-width="2"/>
-        <circle cx="50" cy="56" r="16" fill="#f6c7a6" stroke="#232936" stroke-width="2.5"/>
+        <circle cx="50" cy="56" r="16" fill="url(#cookSkin)" stroke="#232936" stroke-width="2.5"/>
         <circle cx="44" cy="55" r="2.2" fill="#232936"/>
         <circle cx="56" cy="55" r="2.2" fill="#232936"/>
         <path d="M44 62 Q50 67 56 62" fill="none" stroke="#b44525" stroke-width="2.4" stroke-linecap="round"/>
         <path d="M26 88 C28 74, 38 70, 50 70 C62 70, 72 74, 74 88 Z" fill="#ffffff" stroke="#232936" stroke-width="2.5"/>
-        <path d="M36 72 L36 88 L64 88 L64 72" fill="#d95d39" opacity="0.18"/>
+        <path d="M36 72 L36 88 L64 88 L64 72" fill="#d95d39" opacity="0.22"/>
       </svg>
     </button>
   </aside>
@@ -593,50 +619,62 @@
       TAPSILOG: {
         type: "Beef Tapa + Sinangag + Sunny-Side Up Egg",
         serving: "With Atsara & Sukang Paombong",
-        imageUrl: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80",
-        plateColor: "#fff8ed",
-        accentColor: "#b44525",
-        eggColor: "#f7b500"
+        featuredPerk: "Free Softdrinks + Unli Rice",
+        plateTop: "#ffffff",
+        plateRim: "#d8cbb8",
+        meatColor: "#5e2215",
+        meatHighlight: "#8f3c28",
+        eggColor: "#ffae00"
       },
       TOCILOG: {
         type: "Sweet Pork Tocino + Sinangag + Fried Egg",
         serving: "With Garlic Chili Dip",
-        imageUrl: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80",
-        plateColor: "#fff3e6",
-        accentColor: "#d95d39",
-        eggColor: "#f9c74f"
+        featuredPerk: null,
+        plateTop: "#fffaf2",
+        plateRim: "#dfd0bd",
+        meatColor: "#c84722",
+        meatHighlight: "#eb744b",
+        eggColor: "#ffc107"
       },
       LONGSILOG: {
         type: "Pinoy Longganisa + Sinangag + Fried Egg",
         serving: "With Vinegar & Tomato Salsa",
-        imageUrl: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80",
-        plateColor: "#fdf7ee",
-        accentColor: "#8c3b2b",
-        eggColor: "#ffb703"
+        featuredPerk: null,
+        plateTop: "#fffcf7",
+        plateRim: "#d9cbb8",
+        meatColor: "#7d2f22",
+        meatHighlight: "#ad4d3b",
+        eggColor: "#ffaa00"
       },
       BANGSILOG: {
         type: "Fried Bangus Belly + Sinangag + Fried Egg",
         serving: "With Calamansi & Spiced Vinegar",
-        imageUrl: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80",
-        plateColor: "#f4f8fb",
-        accentColor: "#1f4e78",
-        eggColor: "#f7b500"
+        featuredPerk: "Free Softdrinks + Unli Rice",
+        plateTop: "#f7fbff",
+        plateRim: "#c9d7e3",
+        meatColor: "#466e8c",
+        meatHighlight: "#7da2bf",
+        eggColor: "#ffb300"
       },
       HOTSILOG: {
         type: "Juicy Hotdog + Sinangag + Fried Egg",
         serving: "With Ketchup & Mayo Drizzle",
-        imageUrl: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
-        plateColor: "#fff6eb",
-        accentColor: "#c64938",
-        eggColor: "#f9c74f"
+        featuredPerk: null,
+        plateTop: "#fff9f0",
+        plateRim: "#dfd0bd",
+        meatColor: "#b53324",
+        meatHighlight: "#de5a49",
+        eggColor: "#ffc400"
       },
       SPAMSILOG: {
         type: "Pan-Seared Spam + Sinangag + Fried Egg",
         serving: "With Crispy Garlic Bits",
-        imageUrl: "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=600&q=80",
-        plateColor: "#fffaf0",
-        accentColor: "#2b547e",
-        eggColor: "#ffb703"
+        featuredPerk: "Free Softdrinks + Unli Rice",
+        plateTop: "#fffdf7",
+        plateRim: "#d9ceb8",
+        meatColor: "#9c4428",
+        meatHighlight: "#c96a49",
+        eggColor: "#ffad00"
       }
     };
 
@@ -652,30 +690,59 @@
       return silogVisualMeta[keys[fallbackIndex % keys.length]];
     }
 
-    function getFallbackSilogSvg(meta, label) {
+    function get3dSilogRenderSvg(meta, label, index = 0) {
       const safeLabel = String(label || "SILOG").replace(/[<>&"]/g, "");
+      const gid = `silog3d_${index}_${safeLabel.replace(/[^a-zA-Z0-9]/g, "")}`;
       return `
-        <svg viewBox="0 0 180 100" role="img" aria-label="${safeLabel}">
-          <ellipse cx="90" cy="56" rx="72" ry="34" fill="${meta.plateColor}" stroke="#8c6d53" stroke-width="2.5"/>
-          <ellipse cx="66" cy="58" rx="30" ry="16" fill="#f5efe2" stroke="#d8cbb8" stroke-width="1.5"/>
-          <ellipse cx="116" cy="52" rx="28" ry="15" fill="${meta.accentColor}" opacity="0.85"/>
-          <circle cx="104" cy="64" r="10" fill="#ffffff" stroke="#e2d8c8" stroke-width="1.5"/>
-          <circle cx="104" cy="64" r="4.5" fill="${meta.eggColor}"/>
-          <text x="90" y="94" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#3d2b1f">${safeLabel}</text>
-        </svg>
-      `;
-    }
+        <svg viewBox="0 0 210 124" role="img" aria-label="${safeLabel} 3D render">
+          <defs>
+            <radialGradient id="${gid}_plate" cx="42%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="${meta.plateTop}" />
+              <stop offset="78%" stop-color="#efe5d8" />
+              <stop offset="100%" stop-color="${meta.plateRim}" />
+            </radialGradient>
+            <linearGradient id="${gid}_meat" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${meta.meatHighlight}" />
+              <stop offset="100%" stop-color="${meta.meatColor}" />
+            </linearGradient>
+            <radialGradient id="${gid}_yolk" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#ffe680" />
+              <stop offset="100%" stop-color="${meta.eggColor}" />
+            </radialGradient>
+            <radialGradient id="${gid}_rice" cx="38%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="75%" stop-color="#f3ead8" />
+              <stop offset="100%" stop-color="#d8ccb6" />
+            </radialGradient>
+          </defs>
 
-    function getSilogMediaHtml(meta, altText) {
-      const safeAlt = String(altText || meta.type).replace(/"/g, "&quot;");
-      const fallbackEncoded = encodeURIComponent(getFallbackSilogSvg(meta, altText));
-      return `
-        <img
-          src="${meta.imageUrl}"
-          alt="${safeAlt}"
-          loading="lazy"
-          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,${fallbackEncoded}';"
-        />
+          <!-- 3D Ceramic Plate Rim & Depth -->
+          <ellipse cx="105" cy="67" rx="84" ry="42" fill="#b89f85" opacity="0.55" />
+          <ellipse cx="105" cy="64" rx="83" ry="41" fill="url(#${gid}_plate)" stroke="#9a826a" stroke-width="2" />
+          <ellipse cx="105" cy="64" rx="68" ry="32" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.85" />
+
+          <!-- Sinangag (3D Garlic Rice Mound) -->
+          <ellipse cx="72" cy="65" rx="34" ry="18" fill="#c8b99f" opacity="0.45" />
+          <path d="M40 64 C40 46, 104 46, 104 64 C104 75, 40 75, 40 64 Z" fill="url(#${gid}_rice)" stroke="#cbbba0" stroke-width="1.2" />
+          <ellipse cx="72" cy="55" rx="25" ry="10" fill="#fffdf7" opacity="0.7" />
+          <circle cx="58" cy="58" r="2.2" fill="#8c6239" opacity="0.65" />
+          <circle cx="76" cy="52" r="2" fill="#8c6239" opacity="0.65" />
+          <circle cx="85" cy="61" r="2.1" fill="#8c6239" opacity="0.65" />
+
+          <!-- Silog Ulam (3D Layered Meat Cuts) -->
+          <ellipse cx="136" cy="54" rx="31" ry="15" fill="url(#${gid}_meat)" stroke="#4a1c11" stroke-width="1.4" />
+          <ellipse cx="131" cy="50" rx="18" ry="6" fill="#ffffff" opacity="0.22" />
+          <ellipse cx="143" cy="63" rx="25" ry="12" fill="url(#${gid}_meat)" stroke="#4a1c11" stroke-width="1.4" />
+
+          <!-- Sunny-Side Up Egg -->
+          <path d="M92 77 C88 67, 108 61, 120 67 C131 72, 127 85, 114 87 C102 89, 95 84, 92 77 Z" fill="#ffffff" stroke="#dfd3c3" stroke-width="1.3" />
+          <circle cx="109" cy="75" r="7.5" fill="url(#${gid}_yolk)" stroke="#d98200" stroke-width="1" />
+          <circle cx="106.5" cy="72.5" r="2.3" fill="#fff9db" opacity="0.85" />
+
+          <!-- Label Pill -->
+          <rect x="65" y="103" width="80" height="16" rx="8" fill="#232936" opacity="0.88" />
+          <text x="105" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#fffaf4">${safeLabel}</text>
+        </svg>
       `;
     }
 
@@ -706,7 +773,7 @@
     }
 
     document.getElementById("cookBtn")?.addEventListener("click", () => {
-      setCookMessage("Thank you, balik kayo ulit! Mainit pa ang sinangag!");
+      setCookMessage("Thank you, balik kayo ulit! May free softdrinks at unli rice sa signature silog!");
     });
 
     function renderStore(products) {
@@ -728,16 +795,22 @@
           p.price_cents ??
           Math.round((p.price ?? 0) * 100);
         const info = resolveSilogMeta(`${id} ${name}`, idx);
+        const perkBadge = info.featuredPerk
+          ? `<span class="perk-pill">${info.featuredPerk}</span>`
+          : "";
 
         const card = document.createElement("article");
         card.className = "shoe-card";
         card.dataset.id = id;
         card.innerHTML = `
           <div class="showcase-stage">
-            <div class="shoe-spinner">${getSilogMediaHtml(info, name)}</div>
+            <div class="shoe-spinner">${get3dSilogRenderSvg(info, name, idx)}</div>
             <div class="turntable-shadow"></div>
           </div>
-          <span class="brand-pill">${brand}</span>
+          <div class="badge-row">
+            <span class="brand-pill">${brand}</span>
+            ${perkBadge}
+          </div>
           <h3 class="shoe-title">${name}</h3>
           <p class="shoe-type">${info.type}</p>
           <div class="shoe-price">${formatPeso(priceCents)}</div>
@@ -756,7 +829,9 @@
 
         const option = document.createElement("option");
         option.value = id;
-        option.textContent = `${name} — ${formatPeso(priceCents)} (${stock} left)`;
+        option.textContent = info.featuredPerk
+          ? `${name} — ${formatPeso(priceCents)} (${info.featuredPerk} · ${stock} left)`
+          : `${name} — ${formatPeso(priceCents)} (${stock} left)`;
         select.appendChild(option);
       });
 
@@ -825,11 +900,16 @@
           orderObj.item ?? data.item ?? kv.ITEM ?? payload.productId;
         const qty =
           orderObj.quantity ?? data.quantity ?? Number(kv.QTY || payload.quantity);
+        const meta = resolveSilogMeta(`${payload.productId} ${itemName}`);
+        const perkLine = meta.featuredPerk
+          ? `Included Perk: <strong>${meta.featuredPerk}</strong><br />`
+          : "";
 
         resultBox.className = "ok";
         resultBox.innerHTML = `
           <strong>Order Summary (Calculated by COBOL)</strong><br />
           Silog: <strong>${itemName}</strong><br />
+          ${perkLine}
           Quantity: ${qty} order(s)<br />
           Subtotal: ${formatPeso(subtotalCents)}<br />
           Discount: -${formatPeso(discountCents)}<br />
@@ -838,7 +918,11 @@
           ${cobolRaw ? `COBOL Output: <code>${cobolRaw}</code>` : ""}
         `;
 
-        setCookMessage(`Thank you, balik kayo ulit! Luto na ang ${itemName}.`);
+        setCookMessage(
+          meta.featuredPerk
+            ? `Thank you, balik kayo ulit! Luto na ang ${itemName} + Free Softdrinks & Unli Rice!`
+            : `Thank you, balik kayo ulit! Luto na ang ${itemName}.`
+        );
 
         if (Array.isArray(data.products)) {
           renderStore(data.products);
